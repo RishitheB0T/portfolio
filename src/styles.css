@@ -394,15 +394,20 @@ a:focus-visible {
 }
 
 .foot {
-  margin-top: clamp(64px, 10vw, 112px);
-  padding-bottom: 40px;
-}
-
-.foot p {
+  margin: clamp(64px, 10vw, 112px) 0 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
   padding-top: 20px;
   border-top: 1px solid var(--grid);
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+.foot code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.8rem;
 }
 
 @media (max-width: 820px) {

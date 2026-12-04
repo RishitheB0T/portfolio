@@ -130,10 +130,15 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="wrap foot">
-        <p>
-          {person.name}, 2026. <a href={links.source}>Source of this site</a>
-        </p>
+      <footer className="wrap">
+        <div className="foot">
+          <p>
+            {person.name}, 2026. <a href={links.source}>Source of this site</a>
+          </p>
+          <p>
+            <code>git commit -m "final_v2_FINAL"</code>
+          </p>
+        </div>
       </footer>
     </>
   )
