@@ -57,15 +57,22 @@ p {
 
 a {
   color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-decoration: none;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat,
+    linear-gradient(var(--link-rule), var(--link-rule)) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition:
+    background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.2s;
+  --link-rule: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 a:hover {
   color: var(--accent-hover);
-  text-decoration-color: currentColor;
+  background-size:
+    100% 1px,
+    100% 1px;
 }
 
 a:focus-visible {
@@ -113,10 +120,43 @@ a:focus-visible {
 }
 
 .bar-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--serif);
   font-size: 1.2rem;
   color: var(--ink);
-  text-decoration: none;
+  background: none;
+  padding: 0;
+}
+
+.bar-name:hover {
+  color: var(--ink);
+}
+
+.mark-small {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  transition: transform 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.bar-name:hover .mark-small {
+  transform: rotate(180deg);
+}
+
+.ms-paper {
+  fill: var(--paper);
+}
+
+.ms-fill {
+  fill: var(--accent);
+}
+
+.ms-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 9;
 }
 
 .bar nav {
@@ -127,20 +167,64 @@ a:focus-visible {
 
 .bar nav a {
   color: var(--muted);
-  text-decoration: none;
+  --link-rule: transparent;
 }
 
 .bar nav a:hover {
   color: var(--ink);
 }
 
+/* Layout: content, and on wide screens a rail where the mark stays in view */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.content {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.rail {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .wrap {
+    max-width: 1280px;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 72px;
+  }
+  .rail {
+    display: block;
+  }
+  .rail-inner {
+    position: sticky;
+    top: calc(50vh - 150px);
+    padding-top: clamp(44px, 8vw, 96px);
+  }
+  .rail .mark {
+    width: 320px;
+  }
+  .hero-mark {
+    display: none !important;
+  }
+}
+
 /* Hero */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 72px);
-  align-items: center;
   padding: clamp(44px, 8vw, 96px) 0 clamp(8px, 2vw, 24px);
+}
+
+.hero-mark {
+  margin-top: 48px;
+}
+
+.hero-mark {
+  display: flex;
+  justify-content: center;
 }
 
 .hero h1 {
@@ -175,8 +259,7 @@ a:focus-visible {
 
 .plot svg {
   display: block;
-  width: 100%;
-  height: auto;
+  max-width: 100%;
   overflow: visible;
 }
 
@@ -228,19 +311,7 @@ a:focus-visible {
   max-width: 40em;
 }
 
-/* The one moving part: the traces draw once when the page opens. */
-@media (prefers-reduced-motion: no-preference) {
-  .plot .trace {
-    animation: draw 1.8s cubic-bezier(0.35, 0, 0.2, 1) both;
-  }
-  .plot .trace-fixed {
-    animation-delay: 0.2s;
-  }
-  .plot .trace-rl {
-    animation-delay: 0.55s;
-  }
-}
-
+/* Motion. Everything below is switched off for people who ask for reduced motion. */
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
@@ -250,15 +321,171 @@ a:focus-visible {
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The mark */
+.mark {
+  width: min(340px, 78vw);
+  aspect-ratio: 1;
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mark-dial line {
+  stroke: var(--rule);
+  transition: stroke 0.4s ease;
+}
+
+.mark-dial line.lit {
+  stroke: color-mix(in srgb, var(--accent) 70%, var(--rule));
+}
+
+.mark-other {
+  fill: var(--paper);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.mark-code rect {
+  fill: var(--accent);
+  opacity: 0.2;
+}
+
+.mark-half,
+.mark-dot-dark {
+  fill: var(--accent);
+}
+
+.mark-dot-light {
+  fill: var(--paper);
+}
+
+.mark-traces path {
+  fill: none;
+  stroke: var(--paper);
+  stroke-opacity: 0.3;
+  stroke-width: 0.9;
+}
+
+.mark-vias circle {
+  fill: var(--paper);
+  fill-opacity: 0.45;
+}
+
+/* When the halves meet, the outer ring closes and the mark starts to turn, very slowly. */
+.mark-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.3;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.mark.is-whole .mark-ring {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text > * {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-text > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .hero-text > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .hero-text > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .mark {
+    animation: fade 1.2s 0.1s ease-out both;
+  }
+  .mark.is-whole .mark-turn {
+    animation: spin 160s 0.6s linear infinite;
+  }
+
+  /* Sections and entries come up once as they scroll into view. */
+  .reveal-on [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal-on [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-on h2[data-reveal]::after {
+    transform: scaleX(0);
+    transition: transform 1.2s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal-on h2[data-reveal].is-in::after {
+    transform: scaleX(1);
+  }
+
+  /* The plot draws itself when it comes into view. */
+  .plot .trace {
+    stroke-dashoffset: 1;
+  }
+  .plot.is-in .trace-fixed {
+    animation: draw 1.8s 0.15s cubic-bezier(0.35, 0, 0.2, 1) both;
+  }
+  .plot.is-in .trace-rl {
+    animation: draw 1.8s 0.5s cubic-bezier(0.35, 0, 0.2, 1) both;
+  }
+}
+
 /* Sections */
 .section {
   padding: clamp(48px, 8vw, 88px) 0 0;
 }
 
 .section h2 {
+  position: relative;
   font-size: clamp(2rem, 3.6vw, 2.5rem);
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--rule);
+}
+
+.section h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: left;
 }
 
 .group {
@@ -271,7 +498,7 @@ a:focus-visible {
 }
 
 .tools-title {
-  margin-top: 48px;
+  margin-top: 56px;
 }
 
 .note {
@@ -288,11 +515,22 @@ a:focus-visible {
 /* A project, laid out like a datasheet entry */
 .entry {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
   padding: 28px 30px;
   border: 1px solid var(--rule);
   border-radius: 10px;
+  transition: border-color 0.35s ease;
+}
+
+.entry:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
+}
+
+.entry-figure {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
 }
 
 .entry-name {
@@ -303,13 +541,11 @@ a:focus-visible {
 
 .entry-name a {
   color: var(--ink);
-  text-decoration: none;
+  --link-rule: transparent;
 }
 
 .entry-name a:hover {
   color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
 }
 
 .entry-meta {
@@ -342,11 +578,6 @@ a:focus-visible {
   align-items: baseline;
   padding: 9px 0;
   border-top: 1px solid var(--rule);
-}
-
-.spec div:first-child {
-  border-top: 0;
-  padding-top: 2px;
 }
 
 .spec dt,
@@ -410,21 +641,41 @@ a:focus-visible {
   font-size: 0.8rem;
 }
 
-@media (max-width: 820px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.spec div:first-child {
+  border-top: 1px solid var(--rule);
+  padding-top: 9px;
+}
+
+@container (min-width: 700px) {
   .entry {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding: 22px 20px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+  .spec div {
+    grid-template-columns: 7.4em minmax(0, 1fr);
   }
   .spec div:first-child {
-    border-top: 1px solid var(--rule);
-    padding-top: 9px;
+    border-top: 0;
+    padding-top: 2px;
+  }
+}
+
+@media (max-width: 820px) {
+  .entry {
+    padding: 22px 20px;
   }
   .spec div {
     grid-template-columns: 7.5em minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 440px) {
+  .bar-label {
+    display: none;
+  }
+  .mark-small {
+    width: 24px;
+    height: 24px;
   }
 }
 

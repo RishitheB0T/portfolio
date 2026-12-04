@@ -21,6 +21,7 @@ export type Project = {
   stack: string
   repo?: string
   demo?: string
+  plot?: boolean
 }
 
 const gh = (repo: string) => `https://github.com/RishitheB0T/${repo}`
@@ -61,7 +62,7 @@ export const software: Project[] = [
       ['Time limit', '5 s per supplier'],
       ['Retries', '3 attempts with backoff'],
       ['Equal prices', 'Supplier A wins'],
-      ['Tests', 'Run on a real Temporal server'],
+      ['Tests', 'On a real Temporal server'],
     ],
     stack: 'TypeScript, Node.js, Express, Temporal, React, Vite, Jest, Vitest',
     repo: gh('hotel-rate-comparator'),
@@ -73,7 +74,7 @@ export const software: Project[] = [
     spec: [
       ['Late orders', 'Unhappy 2.10× as often'],
       ['Unhappy buyers', 'Reorder 0.74× as often'],
-      ['Seller pilot', '5 of 24 sellers, chosen with PuLP'],
+      ['Seller pilot', '5 of 24 sellers, via PuLP'],
       ['Dashboard', 'Power BI, three pages'],
     ],
     stack: 'SQL, PostgreSQL, Python, pandas, SciPy, PuLP, Power BI, Excel',
@@ -108,6 +109,7 @@ export const embedded: Project[] = [
     ],
     stack: 'Python, PyTorch, Stable-Baselines3, C, STM32F407, Renode',
     repo: gh('RL_PID'),
+    plot: true,
   },
   {
     name: 'EdgeMind',
