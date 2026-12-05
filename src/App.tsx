@@ -62,6 +62,9 @@ export default function App() {
   useReveal()
   return (
     <>
+      <div className="backdrop" aria-hidden>
+        <YinYang mode="scroll" />
+      </div>
       <a className="skip" href="#projects">
         Skip to projects
       </a>
@@ -79,7 +82,7 @@ export default function App() {
         </div>
       </header>
 
-      <main id="top" className="wrap layout">
+      <main id="top" className="wrap">
         <div className="content">
         <section className="hero" aria-labelledby="name">
           <div className="hero-text">
@@ -91,9 +94,6 @@ export default function App() {
               <a href={links.linkedin}>LinkedIn</a>
               <a href={`mailto:${links.email}`}>Email</a>
             </p>
-          </div>
-          <div className="hero-mark">
-            <YinYang mode="intro" />
           </div>
         </section>
 
@@ -145,11 +145,6 @@ export default function App() {
           </p>
         </section>
         </div>
-        <aside className="rail" aria-hidden>
-          <div className="rail-inner">
-            <YinYang mode="scroll" />
-          </div>
-        </aside>
       </main>
 
       <footer className="wrap">

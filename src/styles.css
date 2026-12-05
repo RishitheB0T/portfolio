@@ -174,10 +174,20 @@ a:focus-visible {
   color: var(--ink);
 }
 
-/* Layout: content, and on wide screens a rail where the mark stays in view */
-.layout {
+/* The mark sits behind everything, very faint, and comes together as the page scrolls. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.backdrop .mark {
+  width: min(86vmin, 760px);
+  opacity: 0.075;
 }
 
 .content {
@@ -185,47 +195,12 @@ a:focus-visible {
   min-width: 0;
 }
 
-.rail {
-  display: none;
-}
-
-@media (min-width: 1180px) {
-  .wrap {
-    max-width: 1280px;
-  }
-  .layout {
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 72px;
-  }
-  .rail {
-    display: block;
-  }
-  .rail-inner {
-    position: sticky;
-    top: calc(50vh - 150px);
-    padding-top: clamp(44px, 8vw, 96px);
-  }
-  .rail .mark {
-    width: 320px;
-  }
-  .hero-mark {
-    display: none !important;
-  }
-}
-
 /* Hero */
 .hero {
   padding: clamp(44px, 8vw, 96px) 0 clamp(8px, 2vw, 24px);
 }
 
-.hero-mark {
-  margin-top: 48px;
-}
 
-.hero-mark {
-  display: flex;
-  justify-content: center;
-}
 
 .hero h1 {
   font-size: clamp(2.6rem, 5.6vw, 4.1rem);
@@ -349,7 +324,6 @@ a:focus-visible {
 
 /* The mark */
 .mark {
-  width: min(340px, 78vw);
   aspect-ratio: 1;
 }
 
@@ -427,8 +401,8 @@ a:focus-visible {
   .hero-text > :nth-child(4) {
     animation-delay: 0.24s;
   }
-  .mark {
-    animation: fade 1.2s 0.1s ease-out both;
+  .backdrop {
+    animation: fade 1.6s 0.2s ease-out both;
   }
   .mark.is-whole .mark-turn {
     animation: spin 160s 0.6s linear infinite;
