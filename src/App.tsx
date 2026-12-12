@@ -96,7 +96,7 @@ export default function App() {
               </p>
             </div>
             <figure className="hero-portrait">
-              <img src="./images/portrait-sketch.webp" width={790} height={740} alt="Pencil sketch of Rishikesh Kallapally" />
+              <img src="./images/portrait-sketch.webp" width={745} height={707} alt="Pencil sketch of Rishikesh Kallapally" />
             </figure>
           </section>
 
