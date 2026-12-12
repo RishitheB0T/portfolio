@@ -95,9 +95,6 @@ export default function App() {
                 <a href={`mailto:${links.email}`}>Email</a>
               </p>
             </div>
-            <figure className="hero-portrait">
-              <img src="./images/portrait-sketch.webp" width={743} height={707} alt="Pencil sketch of Rishikesh Kallapally" />
-            </figure>
           </section>
 
           <section id="projects" className="section" aria-labelledby="projects-title">
