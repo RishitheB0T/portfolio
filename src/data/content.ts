@@ -32,7 +32,7 @@ export const groups: Group[] = [
   {
     id: 'embedded',
     title: 'Embedded software',
-    note: 'C on ARM Cortex-M4 microcontrollers, from bare metal to a small real-time OS.',
+    note: 'C on ARM Cortex-M microcontrollers, from bare metal and CAN to a small real-time OS.',
     items: [
       {
         name: 'RL_PID',
@@ -48,6 +48,20 @@ export const groups: Group[] = [
         stack: 'C, ARM GCC, STM32 HAL, SWD (pyOCD), Renode, Python, PyTorch, Stable-Baselines3',
         repo: gh('RL_PID'),
         plot: true,
+      },
+      {
+        name: 'virtual-ecu',
+        meta: 'Personal project, 2026',
+        what: 'A virtual ECU in C: a controller on a 10 ms and 100 ms task scheduler talks to a plant model over a virtual CAN bus, with rest-bus simulation, FMU co-simulation and a live dashboard that flags anomalies.',
+        spec: [
+          ['Scheduler', '10 ms and 100 ms cyclic tasks'],
+          ['Bus', 'Virtual CAN with a DBC database'],
+          ['Layers', 'Driver, communication, app'],
+          ['Co-simulation', 'FMI 2.0 FMUs'],
+          ['Pipeline', 'GitHub Actions and Jenkins'],
+        ],
+        stack: 'C, CMake, SocketCAN, FMI 2.0, Python, Docker, GitHub Actions, Jenkins',
+        repo: gh('virtual-ecu'),
       },
       {
         name: 'EdgeMind',
@@ -73,6 +87,19 @@ export const groups: Group[] = [
         ],
         stack: 'C, Thumb-2 assembly, Cortex-M4, QEMU, GitHub Actions',
         repo: gh('kestrel-rtos'),
+      },
+      {
+        name: 'embedded-labs',
+        meta: 'Personal project, 2026',
+        what: 'Hands-on labs in embedded C: bare-metal Cortex-M firmware written on bare registers and run in QEMU, CAN on Linux, and ISO-TP and UDS diagnostics written from scratch.',
+        spec: [
+          ['Bare metal', 'Startup code, linker script, drivers'],
+          ['Peripherals', 'UART, GPIO, SysTick, NVIC, SPI'],
+          ['CAN', 'SocketCAN, DBC, ISO-TP, UDS'],
+          ['Debugging', 'gdb, map files, -O0 vs -O2'],
+        ],
+        stack: 'C, ARM GCC, QEMU, gdb, SocketCAN, Python',
+        repo: gh('embedded-labs'),
       },
     ],
   },
@@ -165,7 +192,7 @@ export const alsoOnGithub = {
 }
 
 export const about =
-  'Most of my work is embedded software: C for ARM Cortex-M microcontrollers, from bare-metal code and on-chip signal processing to a small real-time OS. I also build full-stack apps with Java, Spring Boot and React, and machine-learning projects in Python.'
+  'Most of my work is embedded software: C for ARM Cortex-M microcontrollers, from bare-metal drivers, CAN and on-chip signal processing to a small real-time OS. I also build full-stack apps with Java, Spring Boot and React, and machine-learning projects in Python.'
 
 export const facts: [string, string][] = [
   ['Education', 'B.Tech, Electronics and Instrumentation Engineering, NIT Silchar, 2023 to 2027. CGPA 9.01.'],
@@ -175,11 +202,14 @@ export const facts: [string, string][] = [
 ]
 
 export const tools: [string, string][] = [
-  ['Embedded', 'ARM Cortex-M4 (STM32F407), bare-metal C, STM32 HAL, CMSIS-DSP, RTOS, UART, SWD, ARM GCC, QEMU, Renode'],
+  [
+    'Embedded',
+    'ARM Cortex-M (STM32F407), bare-metal C, STM32 HAL, CMSIS-DSP, RTOS, UART, SPI, SWD, CAN (SocketCAN, DBC, ISO-TP, UDS), FMI co-simulation, ARM GCC, gdb, QEMU, Renode',
+  ],
   ['Languages', 'C, C++, Java, Python, TypeScript, SQL'],
   ['Backend', 'Spring Boot, Spring Security, Spring AI, Node.js, Express, Temporal, PostgreSQL, MySQL, Redis'],
   ['Frontend', 'React, Vite, Tailwind CSS'],
   ['AI and data', 'PyTorch, Stable-Baselines3, scikit-learn, pandas, SciPy, pgvector, Power BI'],
-  ['Engineering', 'Git, Docker, GitHub Actions, nginx, JUnit, Postman'],
+  ['Engineering', 'Git, CMake, Docker, GitHub Actions, Jenkins, nginx, JUnit, Postman'],
   ['Fundamentals', 'Operating systems, computer architecture, data structures and algorithms, computer networks, DBMS'],
 ]
