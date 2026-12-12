@@ -1,7 +1,7 @@
 import { StepPlot } from './StepPlot'
 import { MarkSmall, YinYang } from './YinYang'
 import { useReveal } from './reveal'
-import { about, alsoOnGithub, embedded, facts, links, person, software, tools, type Project } from './data/content'
+import { about, alsoOnGithub, facts, groups, links, person, tools, type Project } from './data/content'
 
 function Entry({ p }: { p: Project }) {
   return (
@@ -84,66 +84,62 @@ export default function App() {
 
       <main id="top" className="wrap">
         <div className="content">
-        <section className="hero" aria-labelledby="name">
-          <div className="hero-text">
-            <h1 id="name">{person.name}</h1>
-            <p className="lead">{person.lead}</p>
-            <p className="sub">{person.sub}</p>
-            <p className="links">
-              <a href={links.github}>GitHub</a>
-              <a href={links.linkedin}>LinkedIn</a>
-              <a href={`mailto:${links.email}`}>Email</a>
-            </p>
-          </div>
-        </section>
+          <section className="hero" aria-labelledby="name">
+            <div className="hero-text">
+              <h1 id="name">{person.name}</h1>
+              <p className="lead">{person.lead}</p>
+              <p className="sub">{person.sub}</p>
+              <p className="links">
+                <a href={links.github}>GitHub</a>
+                <a href={links.linkedin}>LinkedIn</a>
+                <a href={`mailto:${links.email}`}>Email</a>
+              </p>
+            </div>
+          </section>
 
-        <section id="projects" className="section" aria-labelledby="projects-title">
-          <h2 id="projects-title" data-reveal>Projects</h2>
-          <Group id="software" title="Software" note="Backend, full-stack and data projects." items={software} />
-          <p className="also" data-reveal>
-            Also on GitHub:{' '}
-            {alsoOnGithub.map((a, i) => (
-              <span key={a.name}>
-                {i > 0 && ', and '}
-                <a href={a.repo}>{a.name}</a>, {a.what}
-                {a.demo && (
-                  <>
-                    {' '}
-                    (<a href={a.demo}>live demo</a>)
-                  </>
+          <section id="projects" className="section" aria-labelledby="projects-title">
+            <h2 id="projects-title" data-reveal>
+              Projects
+            </h2>
+            {groups.map((g) => (
+              <div key={g.id}>
+                <Group id={g.id} title={g.title} note={g.note} items={g.items} />
+                {g.id === 'ai' && (
+                  <p className="also" data-reveal>
+                    Also on GitHub: <a href={alsoOnGithub.repo}>{alsoOnGithub.name}</a>, {alsoOnGithub.what} (
+                    <a href={alsoOnGithub.demo}>live demo</a>).
+                  </p>
                 )}
-              </span>
+              </div>
             ))}
-            .
-          </p>
-          <Group
-            id="embedded"
-            title="Embedded and control"
-            note="Firmware and controllers for ARM Cortex-M4 microcontrollers."
-            items={embedded}
-          />
-        </section>
+          </section>
 
-        <section id="about" className="section" aria-labelledby="about-title">
-          <h2 id="about-title" data-reveal>About</h2>
-          <p className="prose" data-reveal>{about}</p>
-          <Table rows={facts} />
-          <div data-reveal>
-            <h3 className="tools-title">Tools</h3>
-            <p className="note">What I have used in the projects above.</p>
-          </div>
-          <Table rows={tools} />
-        </section>
+          <section id="about" className="section" aria-labelledby="about-title">
+            <h2 id="about-title" data-reveal>
+              About
+            </h2>
+            <p className="prose" data-reveal>
+              {about}
+            </p>
+            <Table rows={facts} />
+            <div data-reveal>
+              <h3 className="tools-title">Tools</h3>
+              <p className="note">What I have used in the projects above.</p>
+            </div>
+            <Table rows={tools} />
+          </section>
 
-        <section id="contact" className="section contact" aria-labelledby="contact-title">
-          <h2 id="contact-title" data-reveal>Contact</h2>
-          <p className="prose">Open to software engineering internships and full-time roles.</p>
-          <p className="links">
-            <a href={`mailto:${links.email}`}>{links.email}</a>
-            <a href={links.linkedin}>LinkedIn</a>
-            <a href={links.github}>GitHub</a>
-          </p>
-        </section>
+          <section id="contact" className="section contact" aria-labelledby="contact-title">
+            <h2 id="contact-title" data-reveal>
+              Contact
+            </h2>
+            <p className="prose">Email is the quickest way to reach me.</p>
+            <p className="links">
+              <a href={`mailto:${links.email}`}>{links.email}</a>
+              <a href={links.linkedin}>LinkedIn</a>
+              <a href={links.github}>GitHub</a>
+            </p>
+          </section>
         </div>
       </main>
 
